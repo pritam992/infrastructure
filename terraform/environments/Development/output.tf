@@ -71,10 +71,10 @@ output "cloudfront_distribution_arn" {
 
 # Route 53 Outputs
 
-output "route53_hosted_zone_id" {
-  description = "Route 53 Hosted Zone ID"
-  value       = module.route53.hosted_zone_id
-}
+# output "route53_hosted_zone_id" {
+#   description = "Route 53 Hosted Zone ID"
+#   value       = module.route53.hosted_zone_id
+# }
 
 # VPC Outputs
 
@@ -111,14 +111,14 @@ output "internet_gateway_id" {
 # S3 Outputs
 # Keep these only if the module is declared with the exact name "dev-s3".
 
-output "s3_bucket_id" {
-  value = module.dev-s3.bucket_id
-}
+# output "s3_bucket_id" {
+#   value = module.dev-s3.bucket_id
+# }
 
-output "s3_bucket_arn" {
-  value = module.dev-s3.bucket_arn
-}
+# output "s3_bucket_arn" {
+#   value = module.dev-s3.bucket_arn
+# }
 
-output "s3_bucket_name" {
-  value = module.dev-s3.bucket_name
-}
+# output "s3_bucket_name" {
+#   value = module.dev-s3.bucket_name
+# }
