@@ -44,11 +44,24 @@ output "cloudfront_distribution_id" {
 #   value       = module.security.rds_security_group_id
 # }
 
-# Route 53 Outputs
+# # output "s3_endpoint_id" {
+# #   description = "S3 Gateway endpoint ID"
+# #   value       = module.s3_endpoint.s3_endpoint_id
+# # }
 
-output "route53_hosted_zone_id" {
-  description = "Route 53 Hosted Zone ID"
-  value       = module.route53.hosted_zone_id
+# output "rds_subnet_group_name" {
+#   description = "Private RDS DB subnet group name"
+#   value       = module.rds_networking.rds_subnet_group_name
+# }
+
+# ============================================================
+# CloudFront - Development Outputs
+# ============================================================
+
+# CloudFront distribution ID.
+output "cloudfront_distribution_id" {
+  description = "CloudFront distribution ID"
+  value       = module.cloudfront.distribution_id
 }
 
 output "cloudfront_distribution_domain_name" {
@@ -64,29 +77,4 @@ output "cloudfront_website_url" {
 output "cloudfront_distribution_arn" {
   description = "CloudFront distribution ARN"
   value       = module.cloudfront.distribution_arn
-}
-# output "cloudfront_distribution_arn" {
-#   description = "CloudFront distribution ARN"
-#   value       = module.cloudfront.distribution_arn
-# }
-
-# RDS Outputs
-
-# output "rds_subnet_group_name" {
-#   description = "Private RDS DB subnet group name"
-#   value       = module.rds_networking.rds_subnet_group_name
-# }
-
-# S3 Outputs
-
-output "s3_bucket_id" {
-  value = module.dev-s3.bucket_id
-}
-
-output "s3_bucket_arn" {
-  value = module.dev-s3.bucket_arn
-}
-
-output "s3_bucket_name" {
-  value = module.dev-s3.bucket_name
 }
