@@ -11,44 +11,15 @@ variable "aws_profile" {
   default     = "default"
 }
 
-# variable "project_name" {
-#   description = "Project name"
-#   type        = string
-# }
-
-variable "environment" {
-  description = "Environment name"
-  type        = string
-}
-
-variable "existing_s3_bucket_name" {
-  description = "Existing S3 bucket name"
-  type        = string
-}
-
-variable "cloudfront_default_root_object" {
-  description = "Default website page"
-  type        = string
-  default     = "index.html"
-}
-
-variable "cloudfront_spa_mode" {
-  description = "Enable SPA mode"
-  type        = bool
-  default     = false
-}
-
-
 variable "project_name" {
   description = "Project name"
   type        = string
 }
 
-# variable "environment" {
-#   description = "Environment name"
-#   type        = string
-#   default     = "Development"
-# }
+variable "environment" {
+  description = "Environment name"
+  type        = string
+}
 
 variable "ami_id" {
   description = "AMI ID for EC2"
@@ -62,7 +33,7 @@ variable "instance_type" {
 }
 
 variable "subnet_id" {
-  description = "Subnet ID where EC2 will be created"
+  description = "Subnet ID"
   type        = string
 }
 
