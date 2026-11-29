@@ -45,3 +45,5 @@ cloudfront_default_root_object = "index.html"
 
 # Traditional static website: false
 cloudfront_spa_mode = false
+
+
