@@ -2,10 +2,7 @@
 # CloudFront Outputs
 # ============================================================
 
-output "cloudfront_distribution_id" {
-  description = "CloudFront distribution ID"
-  value       = module.cloudfront.distribution_id
-# VPC Outputs
+
 
 # output "vpc_id" {
 #   description = "DEV VPC ID"
@@ -74,7 +71,3 @@ output "cloudfront_website_url" {
   value       = "https://${module.cloudfront.distribution_domain_name}"
 }
 
-output "cloudfront_distribution_arn" {
-  description = "CloudFront distribution ARN"
-  value       = module.cloudfront.distribution_arn
-}
