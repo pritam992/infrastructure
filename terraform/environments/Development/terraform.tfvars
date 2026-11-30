@@ -6,33 +6,18 @@ aws_profile = "default"
 
 # Project Configuration
 
-project_name = "Cloud-Master-Academy-Web-App-dev"
-environment  = "dev"
+project_name = "Cloud-Master-Academy"
+environment  = "Development"
 
-# Existing S3 Bucket
+# EC2 Configuration
 
-existing_s3_bucket_name = "prjct1-user-upload-ec2-s3-durga-dev"
+ami_id        = "ami-07fc49651f62c2488"
+instance_type = "t3.micro"
 
-# CloudFront Configuration
+subnet_id = "subnet-002323bc37553b006"
 
-cloudfront_default_root_object = "index.html"
-cloudfront_spa_mode            = false
-
-# VPC Configuration
-
-vpc_cidr = "192.172.0.0/24"
-
-availability_zones = [
-  "ap-south-1a",
-  "ap-south-1b"
+vpc_security_group_ids = [
+  "sg-0f01335736bdc1fd8"
 ]
 
-public_subnet_cidrs = [
-  "192.172.0.0/26",
-  "192.172.0.64/26"
-]
-
-private_subnet_cidrs = [
-  "192.172.0.128/26",
-  "192.172.0.192/26"
-]
+instance_name = "Cloud-Master-Academy-Development-EC2"

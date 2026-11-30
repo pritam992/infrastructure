@@ -23,11 +23,16 @@ pipeline {
 
     environment {
         TF_DIR = "terraform/environments/${params.ENVIRONMENT ?: 'Development'}"
+
         AWS_CONFIG_FILE = "${WORKSPACE}/.aws-config"
+        AWS_PROFILE = 'default'
+        AWS_SDK_LOAD_CONFIG = '1'
         AWS_DEFAULT_REGION = 'ap-south-1'
         AWS_REGION = 'ap-south-1'
+
         TF_IN_AUTOMATION = 'true'
         TF_CLI_ARGS = '-no-color'
+
         LANG = 'en_US.UTF-8'
         LC_ALL = 'en_US.UTF-8'
     }
@@ -42,12 +47,9 @@ pipeline {
                         error "Folder ${env.TF_DIR} not found."
                     }
 
-                    if (!fileExists("${env.TF_DIR}/backend.hcl")) {
-                        error "Missing backend.hcl in ${env.TF_DIR}"
-                    }
-
-                    if (params.ACTION == 'apply' && env.BRANCH_NAME != 'main') {
-                        error 'Apply is only allowed from main branch.'
+                    if (params.ACTION == 'apply' &&
+                        env.BRANCH_NAME != 'feature/ec2') {
+                        error 'Apply is allowed only from feature/ec2 branch.'
                     }
 
                     withCredentials([
@@ -66,7 +68,9 @@ EOF
                         '''
                     }
 
-                    echo "Environment: ${env.TF_DIR} | Action: ${params.ACTION}"
+                    echo "Environment: ${env.TF_DIR}"
+                    echo "Action: ${params.ACTION}"
+                    echo "Branch: ${env.BRANCH_NAME}"
                 }
             }
         }
@@ -74,7 +78,7 @@ EOF
         stage('Terraform Init') {
             steps {
                 dir(env.TF_DIR) {
-                    sh 'terraform init -input=false -reconfigure -backend-config=backend.hcl'
+                    sh 'terraform init -input=false -reconfigure'
                 }
             }
         }
@@ -101,6 +105,7 @@ EOF
                     sh 'terraform plan -input=false -out=tfplan'
                     sh 'terraform show tfplan > plan.txt'
                 }
+
                 archiveArtifacts artifacts: "${env.TF_DIR}/plan.txt"
             }
         }
@@ -112,15 +117,14 @@ EOF
             steps {
                 timeout(time: 30, unit: 'MINUTES') {
                     input(
-                        message: "Apply plan to ${params.ENVIRONMENT}?",
-                        ok: 'Apply',
-                        submitter: 'devops-admins'
+                        message: "Apply EC2 deployment to ${params.ENVIRONMENT}?",
+                        ok: 'Apply'
                     )
                 }
             }
         }
 
-        stage('Apply') {
+        stage('Terraform Apply') {
             when {
                 expression { params.ACTION == 'apply' }
             }
@@ -130,15 +134,28 @@ EOF
                 }
             }
         }
+
+        stage('Terraform Output') {
+            when {
+                expression { params.ACTION == 'apply' }
+            }
+            steps {
+                dir(env.TF_DIR) {
+                    sh 'terraform output'
+                }
+            }
+        }
     }
 
     post {
         always {
             sh 'rm -f .aws-config'
         }
+
         success {
             echo 'Terraform deployment successful!'
         }
+
         failure {
             echo 'Terraform deployment failed. Check console output.'
         }
