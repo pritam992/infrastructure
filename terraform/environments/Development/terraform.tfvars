@@ -40,9 +40,9 @@ private_subnet_ids = [
   "subnet-00234ef8b570f8a5b",
   "subnet-00f54fb1f4d3016b4" # Replace with a second subnet ID in a different AZ
 ]
-engine_version     = "8.0"
-instance_class     = "db.t3.micro"
-allocated_storage  = 20
-db_name            = "Cloud-Master-Academy-Development-RDS"
-db_username        = "Admin"
-db_password        = "Admin"
+engine_version    = "8.0"
+instance_class    = "db.t3.micro"
+allocated_storage = 20
+db_name           = "Cloud-Master-Academy-Development-RDS"
+db_username       = "Admin"
+db_password       = "Admin"
