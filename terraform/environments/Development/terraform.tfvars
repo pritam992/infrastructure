@@ -11,12 +11,12 @@ environment  = "Development"
 
 # EC2 Configuration
 
-ami_id        = "ami-07fc49651f62c2488"
+ami_id        = "ami-0fc046003f946a104"
 instance_type = "t3.micro"
 
-subnet_id = "subnet-002323bc37553b006"
+subnet_id = "subnet-00234ef8b570f8a5b"
 
-vpc_cidr = "192.172.0.0/24"
+vpc_cidr = "172.31.0.0/16"
 
 availability_zones = ["ap-south-1a", "ap-south-1b"]
 
