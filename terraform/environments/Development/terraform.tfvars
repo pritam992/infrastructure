@@ -30,7 +30,7 @@ private_subnet_cidrs = [
   "192.172.0.192/26"
 ]
 vpc_security_group_ids = [
-  "sg-0f01335736bdc1fd8"
+  "sg-0b14af0578b09b059"
 ]
 
 instance_name = "Cloud-Master-Academy-Development-EC2"
