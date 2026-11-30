@@ -59,6 +59,6 @@ variable "private_subnet_cidrs" {
 }
 
 variable "instance_name" {
-  type = string
+  type        = string
   description = "name of ec2 instance"
 }
