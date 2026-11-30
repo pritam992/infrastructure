@@ -38,13 +38,6 @@ variable "cloudfront_spa_mode" {
   default     = false
 }
 
-variable "project_name" {
-  type = string
-}
-
-variable "environment" {
-  type = string
-}
 
 variable "vpc_cidr" {
   type = string
