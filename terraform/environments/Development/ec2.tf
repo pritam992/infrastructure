@@ -4,7 +4,7 @@ module "ec2" {
   project_name = var.project_name
   environment  = var.environment
 
-  ami_id        = var.ami_id
+  ami_id = data.aws_ami.amazon_linux.id
   instance_type = var.instance_type
 
   subnet_id              = var.subnet_id
