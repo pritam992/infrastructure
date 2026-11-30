@@ -37,8 +37,3 @@ variable "cloudfront_spa_mode" {
   type        = bool
   default     = false
 }
-<<<<<<< HEAD
-
-
-=======
->>>>>>> origin/main
