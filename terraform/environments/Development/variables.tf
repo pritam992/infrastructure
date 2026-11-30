@@ -21,23 +21,26 @@ variable "environment" {
   type        = string
 }
 
-variable "existing_s3_bucket_name" {
-  description = "Existing S3 bucket name"
+variable "ami_id" {
+  description = "AMI ID for EC2"
   type        = string
 }
 
-variable "cloudfront_default_root_object" {
-  description = "Default website page"
+variable "instance_type" {
+  description = "EC2 instance type"
   type        = string
-  default     = "index.html"
+  default     = "t3.micro"
 }
 
-variable "cloudfront_spa_mode" {
-  description = "Enable SPA mode"
-  type        = bool
-  default     = false
+variable "subnet_id" {
+  description = "Subnet ID"
+  type        = string
 }
 
+variable "vpc_security_group_ids" {
+  description = "Security group IDs"
+  type        = list(string)
+}
 
 variable "vpc_cidr" {
   type = string
@@ -53,4 +56,8 @@ variable "public_subnet_cidrs" {
 
 variable "private_subnet_cidrs" {
   type = list(string)
+variable "instance_name" {
+  description = "EC2 instance name"
+  type        = string
+  default     = "Development-EC2"
 }
