@@ -1,17 +1,17 @@
 
 resource "aws_db_subnet_group" "this" {
-  name       = "${var.project_name}-${var.environment}-db-subnet-group"
+  name       = lower("${var.project_name}-${var.environment}-db-subnet-group")
   subnet_ids = var.private_subnet_ids
 
   tags = {
-    Name        = "${var.project_name}-${var.environment}-db-subnet-group"
+    Name        = lower("${var.project_name}-${var.environment}-db-subnet-group")
     Environment = var.environment
     ManagedBy   = "Terraform"
   }
 }
 
 resource "aws_db_instance" "this" {
-  identifier        = "${var.project_name}-${var.environment}-mysql"
+  identifier        = lower("${var.project_name}-${var.environment}-mysql")
   engine            = "mysql"
   engine_version    = var.engine_version
   instance_class    = var.instance_class
@@ -35,7 +35,7 @@ resource "aws_db_instance" "this" {
   deletion_protection    = false
 
   tags = {
-    Name        = "${var.project_name}-${var.environment}-mysql"
+    Name        = lower("${var.project_name}-${var.environment}-mysql")
     Environment = var.environment
     ManagedBy   = "Terraform"
   }
