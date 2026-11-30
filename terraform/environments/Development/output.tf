@@ -62,9 +62,12 @@
 # CloudFront - Development Outputs
 # ============================================================
 
-output "cloudfront_distribution_id" {
-  description = "CloudFront distribution ID"
-  value       = module.cloudfront.distribution_id
+# output "cloudfront_distribution_id" {
+#   description = "CloudFront distribution ID"
+#   value       = module.cloudfront.distribution_id
+# }
+
+
 output "instance_id" {
   description = "EC2 instance ID"
   value       = module.ec2.instance_id
