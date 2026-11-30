@@ -47,9 +47,10 @@ pipeline {
                         error "Folder ${env.TF_DIR} not found."
                     }
 
+                    // Terraform Apply is allowed only from main.
                     if (params.ACTION == 'apply' &&
-                        env.BRANCH_NAME != 'feature/ec2') {
-                        error 'Apply is allowed only from feature/ec2 branch.'
+                        env.BRANCH_NAME != 'main') {
+                        error 'Apply is allowed only from main branch.'
                     }
 
                     withCredentials([
