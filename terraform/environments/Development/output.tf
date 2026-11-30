@@ -2,9 +2,9 @@
 # CloudFront Outputs
 # ============================================================
 
-output "cloudfront_distribution_id" {
-  description = "CloudFront distribution ID"
-  value       = module.cloudfront.distribution_id
+# output "cloudfront_distribution_id" {
+#   description = "CloudFront distribution ID"
+#   value       = module.cloudfront.distribution_id
 # VPC Outputs
 
 # output "vpc_id" {
@@ -58,7 +58,10 @@ output "cloudfront_distribution_id" {
 # CloudFront - Development Outputs
 # ============================================================
 
-# CloudFront distribution ID.
+# ============================================================
+# CloudFront - Development Outputs
+# ============================================================
+
 output "cloudfront_distribution_id" {
   description = "CloudFront distribution ID"
   value       = module.cloudfront.distribution_id

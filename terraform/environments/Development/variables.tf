@@ -37,8 +37,27 @@ variable "cloudfront_spa_mode" {
   type        = bool
   default     = false
 }
-<<<<<<< HEAD
 
+variable "project_name" {
+  type = string
+}
 
-=======
->>>>>>> origin/main
+variable "environment" {
+  type = string
+}
+
+variable "vpc_cidr" {
+  type = string
+}
+
+variable "availability_zones" {
+  type = list(string)
+}
+
+variable "public_subnet_cidrs" {
+  type = list(string)
+}
+
+variable "private_subnet_cidrs" {
+  type = list(string)
+}
