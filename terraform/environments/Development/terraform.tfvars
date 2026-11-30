@@ -16,11 +16,6 @@ instance_type = "t3.micro"
 
 subnet_id = "subnet-002323bc37553b006"
 
-cloudfront_default_root_object = "index.html"
-
-# Traditional static website: false
-cloudfront_spa_mode = false
-
 vpc_cidr = "192.172.0.0/24"
 
 availability_zones = ["ap-south-1a", "ap-south-1b"]

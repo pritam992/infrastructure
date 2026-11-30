@@ -56,8 +56,9 @@ variable "public_subnet_cidrs" {
 
 variable "private_subnet_cidrs" {
   type = list(string)
+}
+
 variable "instance_name" {
-  description = "EC2 instance name"
   type        = string
-  default     = "Development-EC2"
+  description = "name of ec2 instance"
 }
