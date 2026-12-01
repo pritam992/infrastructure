@@ -45,6 +45,7 @@ variable "db_name" {
 variable "db_username" {
   description = "Master username"
   type        = string
+  default = "Admin"
 }
 
 variable "db_password" {
