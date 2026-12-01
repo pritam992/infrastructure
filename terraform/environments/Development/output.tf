@@ -86,42 +86,28 @@ output "cloudfront_distribution_arn" {
 ##load balancer outputs##
 
 
+
 output "loadbalancer_arn" {
   description = "ARN of the Application Load Balancer"
-  value       = aws_lb.application.arn
+  value       = module.loadbalancer.loadbalancer_arn
 }
 
 output "loadbalancer_dns_name" {
   description = "DNS name of the Application Load Balancer"
-  value       = aws_lb.application.dns_name
+  value       = module.loadbalancer.loadbalancer_dns_name
 }
 
 output "loadbalancer_zone_id" {
   description = "Route 53 hosted zone ID of the ALB"
-  value       = aws_lb.application.zone_id
+  value       = module.loadbalancer.loadbalancer_zone_id
 }
 
 output "target_group_arn" {
   description = "ARN of the EC2 target group"
-  value       = aws_lb_target_group.application.arn
+  value       = module.loadbalancer.target_group_arn
 }
 
 output "loadbalancer_security_group_id" {
   description = "Security group ID attached to the ALB"
-  value       = aws_security_group.loadbalancer.id
-}
-
-output "alb_dns_name" {
-  description = "DNS name of the Development ALB"
-  value       = module.loadbalancer.loadbalancer_dns_name
-}
-
-output "alb_arn" {
-  description = "ARN of the Development ALB"
-  value       = module.loadbalancer.loadbalancer_arn
-}
-
-output "alb_target_group_arn" {
-  description = "ARN of the Development ALB target group"
-  value       = module.loadbalancer.target_group_arn
+  value       = module.loadbalancer.loadbalancer_security_group_id
 }
