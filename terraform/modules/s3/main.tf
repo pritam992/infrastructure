@@ -37,3 +37,23 @@ resource "aws_s3_bucket_website_configuration" "demo_website" {
     key = "error.html"
   }
 }
+
+resource "aws_s3_bucket_policy" "demo_public_read" {
+  bucket = aws_s3_bucket.demo.id
+
+  # Ensure public access is unblocked before applying the bucket policy
+  depends_on = [aws_s3_bucket_public_access_block.demo_public_access]
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "PublicReadGetObject"
+        Effect    = "Allow"
+        Principal = "*"
+        Action    = "s3:GetObject"
+        Resource  = "${aws_s3_bucket.demo.arn}/*"
+      }
+    ]
+  })
+}
