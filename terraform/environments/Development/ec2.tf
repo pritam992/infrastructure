@@ -1,5 +1,5 @@
 
-module "ec2" {
+/*module "ec2" {
   source = "../../modules/ec2"
 
   project_name = var.project_name
@@ -12,4 +12,4 @@ module "ec2" {
   vpc_security_group_ids = var.vpc_security_group_ids
 
   instance_name = var.instance_name
-}
+}*/

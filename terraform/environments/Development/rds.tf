@@ -1,4 +1,4 @@
-module "dev-rds" {
+/*module "dev-rds" {
   source = "../../modules/rds"
 
   project_name           = var.project_name
@@ -11,4 +11,4 @@ module "dev-rds" {
   db_name                = var.db_name
   db_username            = var.db_username
   db_password            = var.db_password
-}
+}*/
