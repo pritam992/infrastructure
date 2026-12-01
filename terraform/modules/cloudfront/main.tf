@@ -18,8 +18,8 @@ resource "aws_cloudfront_origin_access_control" "this" {
 # ============================================================
 
 resource "aws_cloudfront_cache_policy" "static" {
-  name        = "${var.project_name}-${var.environment}-cache"
-  comment     = "Cache policy for static website files"
+  name    = "${var.project_name}-${var.environment}-cache"
+  comment = "Cache policy for static website files"
 
   min_ttl     = 0
   default_ttl = 3600

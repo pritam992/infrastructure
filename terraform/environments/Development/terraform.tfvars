@@ -36,6 +36,6 @@ private_subnet_cidrs = [
 
 alb_target_instance_ids = [
   //replace the actual instance IDs of your EC2 instances here
-  "i-actual-instance-id-1", 
+  "i-actual-instance-id-1",
   "i-actual-instance-id-2"
 ]
