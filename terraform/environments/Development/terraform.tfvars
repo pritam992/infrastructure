@@ -33,3 +33,9 @@ private_subnet_cidrs = [
   "192.172.0.128/26",
   "192.172.0.192/26"
 ]
+
+alb_target_instance_ids = [
+  //replace the actual instance IDs of your EC2 instances here
+  "i-actual-instance-id-1", 
+  "i-actual-instance-id-2"
+]
