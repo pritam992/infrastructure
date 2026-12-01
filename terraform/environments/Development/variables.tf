@@ -104,4 +104,5 @@ variable "allowed_cidr_blocks" {
 variable "alb_target_instance_ids" {
   description = "EC2 instance IDs registered with the ALB"
   type        = list(string)
+  default     = []
 }
