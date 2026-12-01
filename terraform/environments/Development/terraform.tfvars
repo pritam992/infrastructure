@@ -20,4 +20,6 @@ vpc_security_group_ids = [
   "sg-0f01335736bdc1fd8"
 ]
 
-instance_name = "Cloud-Master-Academy-Development-EC2"
+instance_name = "Cloud-Master-Academy-Development-Instance"
+
+existing_s3_bucket_name = "your-existing-dev-bucket-name"

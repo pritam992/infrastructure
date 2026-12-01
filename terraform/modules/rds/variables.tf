@@ -53,3 +53,8 @@ variable "db_password" {
   sensitive   = true
 }
 
+variable "existing_s3_bucket_name" {
+  description = "Existing S3 bucket name"
+  type        = string
+}
+
